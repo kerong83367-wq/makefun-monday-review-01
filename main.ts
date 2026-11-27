@@ -1,25 +1,21 @@
-// A one-line review of Monday, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Monday, summed up in a single sentence, saved to disk.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const LINE =
-  'Monday arrived with a software update, a meeting that could have been an email, and a coffee that tasted like it had already given up. One star.';
+const review =
+  "Monday showed up uninvited, ate the last of my weekend, and left the dishes in the sink.";
 
-// The competition gate for this entry: one line under 200 characters.
-const LIMIT = 199;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length > limit) {
-    console.error(`entry is ${line.length} characters, over the ${limit} limit`);
-    process.exit(1);
-  }
+function vetReview(line: string): void {
+  const words = line.trim().split(/\s+/);
+  if (words.length < 5) throw new Error("a review needs more than a shrug");
+  if (/\n/.test(line)) throw new Error("reviews are one line here, not a saga");
+  if (!line.endsWith(".")) throw new Error("the review should end with a full stop");
 }
 
-checkEntry(LINE, LIMIT);
+vetReview(review);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the review itself, nothing extra.
+const outFolder = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outFolder, { recursive: true });
+writeFileSync(resolve(outFolder, "entry.txt"), review, "utf8");
+
+// Closing thought: Monday does not knock, it lets itself in.

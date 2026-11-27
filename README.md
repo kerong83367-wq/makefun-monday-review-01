@@ -4,17 +4,15 @@
 [![rank](https://make.fun/badge/u-zeroxfive-monday-reviewed-in-one-line-e55de3c1/kerong83367-wq/makefun-monday-review-01/rank.svg)](https://make.fun/bounty/u-zeroxfive-monday-reviewed-in-one-line-e55de3c1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-zeroxfive-monday-reviewed-in-one-line-e55de3c1)
 [![reward](https://make.fun/badge/u-zeroxfive-monday-reviewed-in-one-line-e55de3c1/kerong83367-wq/makefun-monday-review-01/reward.svg)](https://make.fun/bounty/u-zeroxfive-monday-reviewed-in-one-line-e55de3c1?utm_source=github&utm_medium=readme&utm_campaign=u-zeroxfive-monday-reviewed-in-one-line-e55de3c1)
 
-A one-line review of Monday: "Monday arrived with a software update, a
-meeting that could have been an email, and a coffee that tasted like it had
-already given up. One star." The program writes it to `/output/entry.txt`.
+My one-line review of Monday: "Monday showed up uninvited, ate the last of my weekend, and left the dishes in the sink." The program writes that sentence to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set), with no trailing newline.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts
 ```
 
-Node 22, standard library only, no network. Two runs produce byte-identical output.
+Runs on Node 22 using only the standard library, with no network access; two runs produce byte-identical output.
 
 ---
 
